@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}甜品糕点 - 甜品智能系统{% endblock %}
+
+{% block content %}
+<section class="page-header shop-header">
+    <div>
+        <span class="hero-badge">甜品商城 · 热门上新</span>
+        <h1>甜品糕点</h1>
+        <p>把甜蜜装进购物车，探索今日推荐与人气口味。</p>
+    </div>
+    <a class="btn primary" href="{{ url_for('desserts.dessert_create') }}">新增甜品</a>
+</section>
+
+<div class="catalog-layout">
+    <aside class="category-panel">
+        <h3>甜品大类</h3>
+        <nav class="category-list">
+            {% for cat in categories %}
+                {% set active = (selected_category == cat.value) %}
+                <a class="category-item {% if active %}active{% endif %}"
+                   href="{{ url_for('desserts.dessert_list', category=cat.value) }}">
+                    <span>{{ cat.name }}</span>
+                    <span class="count">{{ cat.count }}</span>
+                </a>
+            {% endfor %}
+        </nav>
+
+        <div class="panel assistant-entry">
+            <h4>AI 智能客服</h4>
+            <p>订单查询、商品推荐、售后咨询一站式解决。</p>
+            <a class="btn primary" href="{{ url_for('desserts.assistant') }}">进入 AI 客服</a>
+        </div>
+    </aside>
+
+    <section class="cards">
+        {% if desserts %}
+            {% for dessert in desserts %}
+                <article class="card">
+                    {% if dessert.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ dessert.image_filename) }}" alt="{{ dessert.name }}">
+                    {% else %}
+                        <div class="image-placeholder">暂无图片</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="tag">{{ dessert.category }}</div>
+                        <h3>{{ dessert.name }}</h3>
+                        <p class="price">{{ dessert.price|currency }}</p>
+                        <p class="desc">{{ dessert.description or "暂无简介" }}</p>
+                        <div class="card-actions">
+                            <a class="btn" href="{{ url_for('desserts.dessert_order', dessert_id=dessert.id) }}">立即购买</a>
+                            <a class="btn secondary" href="{{ url_for('desserts.dessert_edit', dessert_id=dessert.id) }}">修改</a>
+                            <form method="post" action="{{ url_for('desserts.dessert_delete', dessert_id=dessert.id) }}" onsubmit="return confirm('确定要删除该甜品吗？');">
+                                <button class="btn danger" type="submit">删除</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        {% else %}
+            <div class="empty">还没有甜品，先去新增一款吧。</div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}订单中心 - 甜品智能系统{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>订单中心</h1>
+        <p>查看下单时间、配送地址与金额。</p>
+    </div>
+    <a class="btn ghost" href="{{ url_for('desserts.dessert_list') }}">继续购买</a>
+</section>
+
+<div class="panel">
+    {% if orders %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>甜品</th>
+                    <th>数量</th>
+                    <th>下单时间</th>
+                    <th>配送地址</th>
+                    <th>金额</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.dessert_name }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>{{ order.created_at|datetime_local }}</td>
+                        <td>{{ order.address }}</td>
+                        <td>{{ order.total_amount|currency }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty">还没有订单，先去下单吧。</div>
+    {% endif %}
+</div>
+{% endblock %}

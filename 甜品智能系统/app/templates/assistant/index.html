@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}AI 智能客服 - 甜品智能系统{% endblock %}
+
+{% block content %}
+<section class="assistant-hero">
+    <div>
+        <span class="hero-badge">多智能体 · LangGraph · Ollama</span>
+        <h1>AI 智能客服中心</h1>
+        <p>支持订单查询、商品推荐、售后咨询。输入自然语言即可开始对话。</p>
+    </div>
+    <div class="assistant-metrics">
+        <div class="metric">
+            <div class="metric-value">3+</div>
+            <div class="metric-label">智能体协作</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">24/7</div>
+            <div class="metric-label">实时响应</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">秒级</div>
+            <div class="metric-label">订单查询</div>
+        </div>
+    </div>
+</section>
+
+<div class="assistant-layout">
+    <section class="assistant-panel">
+        <div id="chat-messages" class="chat-messages chat-large"></div>
+        <form id="chat-form" class="chat-form">
+            <input id="chat-input" class="chat-input" type="text" placeholder="例如：我今天买的草莓蛋糕订单在哪？" required>
+            <button class="btn primary" type="submit">发送</button>
+        </form>
+        <div class="chat-hint">支持“今天/昨天订单”、“88元左右订单”、“推荐草莓蛋糕”等问法。</div>
+    </section>
+
+    <aside class="assistant-side">
+        <div class="panel assistant-card">
+            <h3>快捷问法</h3>
+            <div class="quick-actions">
+                <button class="pill" data-quick="我今天买的草莓蛋糕订单信息">今天草莓蛋糕订单</button>
+                <button class="pill" data-quick="我昨天消费88元左右的订单">昨天88元订单</button>
+                <button class="pill" data-quick="推荐几款人气蛋糕">推荐人气蛋糕</button>
+                <button class="pill" data-quick="我想退货，需要提供什么信息">退货咨询</button>
+            </div>
+        </div>
+        <div class="panel assistant-card tone">
+            <h3>客服能力</h3>
+            <ul class="list">
+                <li>识别意图：订单/退货/推荐</li>
+                <li>理解相对时间：今天/昨天/本周</li>
+                <li>工具调用：订单检索与商品查询</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

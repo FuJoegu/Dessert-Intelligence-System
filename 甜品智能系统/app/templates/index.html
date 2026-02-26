@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 甜品智能系统{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>客服嵌入电商平台的甜品智能系统</h1>
+        <p>当前阶段聚焦订单系统，涵盖甜品糕点与奶茶饮料两个模块。奶茶模块先预留入口。</p>
+        <div class="hero-actions">
+            <a class="btn primary" href="{{ url_for('desserts.dessert_list') }}">进入甜品糕点</a>
+            <span class="btn ghost">奶茶饮料 · 敬请期待</span>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="hero-card">
+            <h3>甜品糕点</h3>
+            <p>上架蛋糕、甜品信息，支持购买与订单查看。</p>
+        </div>
+        <div class="hero-card muted">
+            <h3>奶茶饮料</h3>
+            <p>模块预留，后续接入智能客服与推荐。</p>
+        </div>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="panel">
+        <h2>阶段一功能</h2>
+        <ul class="list">
+            <li>甜品糕点信息新增与图片上传</li>
+            <li>在线购买并填写收货信息</li>
+            <li>订单中心查看下单时间、配送地址、金额</li>
+        </ul>
+    </div>
+    <div class="panel highlight">
+        <h2>智能客服预留位</h2>
+        <p>后续在甜品糕点模块内嵌超级智能客服，支持售前咨询与推荐。</p>
+    </div>
+</section>
+{% endblock %}

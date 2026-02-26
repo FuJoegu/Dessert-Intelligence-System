@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}购买 {{ dessert.name }} - 甜品智能系统{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>购买 {{ dessert.name }}</h1>
+        <p>填写收货信息并确认下单。</p>
+    </div>
+    <a class="btn ghost" href="{{ url_for('desserts.dessert_list') }}">返回列表</a>
+</section>
+
+<div class="layout-two">
+    <div class="panel form-panel">
+        {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+        <form method="post" class="form-grid">
+            <label>
+                收货人
+                <input type="text" name="customer_name" value="{{ form.customer_name if form else '' }}" required>
+            </label>
+            <label>
+                联系电话
+                <input type="text" name="phone" value="{{ form.phone if form else '' }}" required>
+            </label>
+            <label>
+                配送地址
+                <textarea name="address" rows="3" required>{{ form.address if form else '' }}</textarea>
+            </label>
+            <label>
+                购买数量
+                <input type="number" name="quantity" min="1" value="{{ form.quantity if form else '1' }}" required>
+            </label>
+            <button class="btn primary" type="submit">确认下单</button>
+        </form>
+    </div>
+
+    <aside class="panel summary">
+        <h3>订单摘要</h3>
+        {% if dessert.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' ~ dessert.image_filename) }}" alt="{{ dessert.name }}">
+        {% endif %}
+        <p class="summary-name">{{ dessert.name }}</p>
+        <p class="summary-price">{{ dessert.price|currency }}</p>
+        <p class="summary-desc">{{ dessert.description or "暂无简介" }}</p>
+    </aside>
+</div>
+{% endblock %}

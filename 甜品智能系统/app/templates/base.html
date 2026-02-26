@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}甜品智能系统{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <div class="brand-title">甜品智能系统</div>
+            <div class="brand-subtitle">客服嵌入电商平台 · 第一阶段</div>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('desserts.index') }}">首页</a>
+            <a href="{{ url_for('desserts.dessert_list') }}">甜品糕点</a>
+            <a href="{{ url_for('desserts.order_list') }}">订单中心</a>
+            <a class="nav-cta" href="{{ url_for('desserts.assistant') }}">AI 客服</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>阶段一：订单系统 · 后续将接入超级智能客服</span>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

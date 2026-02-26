@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}新增甜品 - 甜品智能系统{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>新增甜品</h1>
+        <p>填写甜品信息并上传图片。</p>
+    </div>
+    <a class="btn ghost" href="{{ url_for('desserts.dessert_list') }}">返回列表</a>
+</section>
+
+<div class="panel form-panel">
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <form method="post" enctype="multipart/form-data" class="form-grid">
+        <label>
+            分类
+            <select name="category" required>
+                {% for cat in categories %}
+                    {% set selected = (form.category if form else '蛋糕') %}
+                    <option value="{{ cat }}" {% if selected == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            名称
+            <input type="text" name="name" value="{{ form.name if form else '' }}" required>
+        </label>
+        <label>
+            价格（元）
+            <input type="text" name="price" value="{{ form.price if form else '' }}" required>
+        </label>
+        <label>
+            简介
+            <textarea name="description" rows="4">{{ form.description if form else '' }}</textarea>
+        </label>
+        <label>
+            图片
+            <input type="file" name="image" accept="image/*">
+        </label>
+        <button class="btn primary" type="submit">保存甜品</button>
+    </form>
+</div>
+{% endblock %}
